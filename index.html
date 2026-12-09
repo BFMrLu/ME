@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>审美与思考 · 观察档案</title>
+<style>
+:root{
+  --paper:#f7f3ea;
+  --paper-deep:#efe9dc;
+  --ink:#1a1815;
+  --ink-2:#4b453c;
+  --ink-3:#7d7568;
+  --line:#ddd3c0;
+  --cinnabar:#9e3b32;
+  --gold:#8b7649;
+  --deco:1;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(1100px 520px at 88% -8%, rgba(158,59,50,.06), transparent 62%),
+    radial-gradient(900px 480px at -5% 100%, rgba(139,118,73,.08), transparent 66%),
+    var(--paper);
+  color:var(--ink);
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  font-size:16px;line-height:1.78;letter-spacing:.01em;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+/* 纸纤维：受「减法」开关控制 */
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  opacity:calc(.42 * var(--deco));
+  transition:opacity .8s ease;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(120,105,80,.045) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(0deg, rgba(120,105,80,.032) 0 1px, transparent 1px 4px);
+  mix-blend-mode:multiply;
+}
+.serif{font-family:"Songti SC","STSong","Source Han Serif SC","SimSun",serif}
+
+/* 顶部进度 */
+#bar{position:fixed;top:0;left:0;height:2px;width:0;background:var(--cinnabar);z-index:120}
+
+/* 减法开关 */
+#zen{
+  position:fixed;top:18px;right:18px;z-index:110;
+  display:flex;align-items:center;gap:8px;
+  background:rgba(252,248,239,.86);backdrop-filter:blur(12px);
+  border:1px solid var(--line);border-radius:2px;padding:6px 10px 6px 8px;
+  font-size:11.5px;color:var(--ink-3);letter-spacing:.14em;cursor:pointer;
+  user-select:none;transition:.3s;
+}
+#zen:hover{border-color:var(--cinnabar);color:var(--cinnabar)}
+#zen .dot{width:7px;height:7px;border-radius:50%;background:var(--line);transition:.3s}
+#zen[data-on="1"] .dot{background:var(--cinnabar);box-shadow:0 0 0 3px rgba(158,59,50,.14)}
+
+main{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:0 30px 96px}
+
+/* ── Hero ── */
+header{padding:112px 0 54px}
+.overline{
+  display:flex;align-items:center;gap:14px;
+  font-size:10.5px;letter-spacing:.3em;color:var(--cinnabar);margin-bottom:26px;
+}
+.overline::before{content:"";width:40px;height:1px;background:var(--cinnabar)}
+h1{
+  font-family:"Songti SC","STSong",serif;
+  font-size:clamp(46px,8vw,88px);line-height:1.02;font-weight:600;letter-spacing:.04em;
+}
+h1 .thin{display:block;font-size:clamp(30px,5vw,52px);color:var(--ink-3);letter-spacing:.2em;margin-top:10px;font-weight:400}
+.rule{height:1px;background:var(--line);margin:38px 0 26px;position:relative}
+.rule::after{content:"";position:absolute;left:0;top:-1px;width:64px;height:3px;background:var(--cinnabar)}
+.lede{
+  display:grid;grid-template-columns:1fr 260px;gap:40px;align-items:start;
+}
+.lede p{font-size:17px;color:var(--ink-2);max-width:26em}
+.lede p em{font-style:normal;color:var(--cinnabar)}
+.note-box{border-left:1px solid var(--line);padding-left:18px;font-size:12px;color:var(--ink-3);line-height:1.85;letter-spacing:.04em}
+.note-box b{display:block;color:var(--ink-2);font-weight:600;margin-bottom:6px;letter-spacing:.12em;font-size:10.5px}
+
+/* ── Section 骨架：左编号栏 + 正文 ── */
+section{margin-top:76px;scroll-margin-top:70px;display:grid;grid-template-columns:78px 1fr;gap:28px}
+.gutter{position:relative}
+.gutter .num{
+  font-family:"Songti SC",serif;font-size:12px;letter-spacing:.14em;color:var(--cinnabar);
+  position:sticky;top:26px;display:block;padding-top:6px;
+}
+.gutter .num::after{content:"";display:block;width:18px;height:1px;background:var(--cinnabar);margin-top:8px;opacity:.5}
+.content{min-width:0}
+h2{
+  font-family:"Songti SC",serif;font-size:clamp(21px,2.6vw,27px);font-weight:600;
+  letter-spacing:.04em;line-height:1.4;margin-bottom:8px;
+}
+.sub{font-size:11px;letter-spacing:.22em;color:var(--ink-3);margin-bottom:22px}
+.body{color:var(--ink-2);max-width:40em;font-size:15.5px}
+.body+.body{margin-top:14px}
+
+/* ── 审美条目 ── */
+.principles{margin-top:26px;border-top:1px solid var(--line)}
+.pr{display:grid;grid-template-columns:34px 1fr;gap:18px;padding:24px 0;border-bottom:1px solid var(--line);transition:background .35s}
+.pr:hover{background:rgba(255,252,244,.55)}
+.pr .idx{font-family:"Songti SC",serif;font-size:11.5px;color:var(--cinnabar);letter-spacing:.1em;padding-top:5px}
+.pr h3{font-size:16px;font-weight:600;letter-spacing:.02em;margin-bottom:7px}
+.pr p{font-size:14.5px;color:var(--ink-2);line-height:1.75}
+.pr .tagline{margin-top:9px;font-size:12px;color:var(--ink-3);letter-spacing:.03em}
+.pr .tagline span{display:inline-block;border:1px solid var(--line);padding:1px 7px;margin-right:6px;border-radius:1px}
+
+/* ── 材质分层 ── */
+.fig{margin-top:30px;border:1px solid var(--line);background:rgba(255,252,244,.5);padding:26px 24px 18px;border-radius:2px}
+.fig svg{width:100%;height:auto;display:block}
+.fig figcaption{margin-top:14px;font-size:11.5px;color:var(--ink-3);letter-spacing:.05em;border-top:1px dashed var(--line);padding-top:10px}
+
+/* ── 决策闭环 ── */
+.loop{margin-top:28px;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.loop div{background:rgba(252,248,239,.92);padding:18px 16px}
+.loop b{display:block;font-family:"Songti SC",serif;font-size:13px;letter-spacing:.16em;color:var(--cinnabar);margin-bottom:8px}
+.loop p{font-size:12.5px;color:var(--ink-2);line-height:1.7}
+
+/* ── 引文 ── */
+blockquote{
+  margin:34px 0 10px;padding:26px 30px;
+  font-family:"Songti SC",serif;font-size:17.5px;line-height:1.95;letter-spacing:.02em;
+  background:linear-gradient(135deg,rgba(255,252,244,.92),rgba(247,243,234,.5));
+  border:1px solid var(--line);border-left:3px solid var(--cinnabar);
+}
+blockquote cite{display:block;margin-top:12px;font-style:normal;font-family:"PingFang SC",sans-serif;font-size:11.5px;color:var(--ink-3);letter-spacing:.14em}
+
+/* ── 边界声明 ── */
+.boundary{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px}
+.b-card{border:1px solid var(--line);background:rgba(255,252,244,.55);padding:18px 18px 16px;border-radius:2px}
+.b-card h4{font-size:10.5px;letter-spacing:.2em;color:var(--cinnabar);margin-bottom:10px}
+.b-card ul{list-style:none;display:grid;gap:7px}
+.b-card li{font-size:13px;color:var(--ink-2);padding-left:14px;position:relative;line-height:1.65}
+.b-card li::before{content:"—";position:absolute;left:0;color:var(--line)}
+
+/* ── 留白 ── */
+.blank{border:1px dashed var(--line);padding:26px 28px;background:rgba(255,252,244,.4);border-radius:2px}
+.blank p{font-size:14px;color:var(--ink-2)}
+.blank p+p{margin-top:10px}
+.blank .q{color:var(--gold);font-family:"Songti SC",serif}
+
+footer{
+  margin-top:72px;padding-top:22px;border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
+  font-size:11px;color:var(--ink-3);letter-spacing:.08em;
+}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(14px);transition:opacity .85s cubic-bezier(.2,.8,.2,1),transform .85s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* 减法状态：只减装饰，不减内容 */
+body[data-zen="1"]{background:var(--paper)}
+body[data-zen="1"] blockquote{background:none;border-left-width:1px}
+body[data-zen="1"] .fig{background:none}
+body[data-zen="1"] .blank{background:none}
+body[data-zen="1"] .b-card{background:none}
+body[data-zen="1"] .rule{background:transparent}
+body[data-zen="1"] .num::after{opacity:0}
+body[data-zen="1"] .pr:hover{background:none}
+
+@media (max-width:860px){
+  section{grid-template-columns:1fr;gap:6px}
+  .gutter .num{position:static;padding-top:0}
+  .gutter .num::after{display:none}
+  .lede{grid-template-columns:1fr;gap:22px}
+  .note-box{border-left:none;border-top:1px solid var(--line);padding:14px 0 0}
+  .loop{grid-template-columns:1fr 1fr}
+  .boundary{grid-template-columns:1fr}
+  header{padding:92px 0 40px}
+  main{padding:0 20px 70px}
+}
+</style>
+</head>
+<body>
+
+<div id="bar"></div>
+
+<button id="zen" data-on="0"><span class="dot"></span>减法</button>
+
+<main>
+
+<header>
+  <div class="overline">OBSERVATION ARCHIVE · 一</div>
+  <h1 class="serif">审美与思考<span class="thin">判断，而非身份</span></h1>
+  <div class="rule deco"></div>
+  <div class="lede">
+    <p>
+      这份档案刻意隐去了姓名、机构、职务、项目名，以及一切可据以反查的量化痕迹。
+      留下的只有两样：<em>你如何判断好看</em>，和<em>你如何判断对</em>。
+      前者是审美，后者是方法论——它们其实是同一套东西。
+    </p>
+    <div class="note-box deco">
+      <b>READING NOTE</b>
+      右上角的「减法」开关可直接关闭本页的纹理、阴影与装饰；
+      那既是演示，也是对你的第一原则的致敬。
+    </div>
+  </div>
+</header>
+
+<!-- 01 -->
+<section id="s1">
+  <div class="gutter"><span class="num">01</span></div>
+  <div class="content rv">
+    <h2>边界与方法</h2>
+    <div class="sub">WHAT THIS FILE REFUSES TO RECORD</div>
+    <p class="body">
+      观察一个人，最不需要的是他的身份标签；最需要的，是他在无人监督时如何记录失败、如何对待冗余、
+      以及在两个都能用的方案之间选了哪一个。因此，本档案只保留三类证据：
+    </p>
+    <p class="body">
+      一是<b>目录的命名方式</b>——有人用「新建文件夹」，有人用带编号、带状态的层级；
+      二是<b>文档的版本记录</b>——写「已修复」的人，与写「根因是」的人，处在两种不同的认知阶段；
+      三是<b>反复出现的取舍</b>——同一类问题被同一种方式解决三次以上，那就不再是偶然，而是原则。
+    </p>
+    <div class="boundary">
+      <div class="b-card">
+        <h4>本档案不包含</h4>
+        <ul>
+          <li>姓名、学校、单位、职务</li>
+          <li>任何人的名单、成绩、材料内容</li>
+          <li>项目名称与可检索的产品标识</li>
+          <li>可反查的时间点、数量与文件路径</li>
+        </ul>
+      </div>
+      <div class="b-card">
+        <h4>本档案只描述</h4>
+        <ul>
+          <li>审美取向：在哪里做减法、为什么</li>
+          <li>思维结构：如何归因、如何收口</li>
+          <li>工程伦理：错误、冗余与不可逆性</li>
+          <li>叙事冲动：为什么非技术的事也要写</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 -->
+<section id="s2">
+  <div class="gutter"><span class="num">02</span></div>
+  <div class="content rv">
+    <h2>审美六则</h2>
+    <div class="sub">AESTHETICS · 好看是被推理出来的</div>
+    <p class="body">
+      你的审美不是"喜欢某种风格"，而是有一套可复述的依据。最有力的证据是一次明确的<b>做减法</b>：
+      一个已经能跑、甚至颇有视觉冲击力的方案，被主动砍掉了聚光灯、锥形流光边、弥散光斑与大面积外阴影。
+      砍它的理由不是"不好看"，而是"它抢了内容的注意力"。
+    </p>
+    <div class="principles">
+
+      <article class="pr">
+        <span class="idx">一</span>
+        <div>
+          <h3>先做减法，再做加法</h3>
+          <p>特效是最后才被允许出现的东西。一个界面先要在没有任何装饰时成立——层级清楚、留白够、信息可达；只有到这一步，玻璃、光影、动效才有资格被加上去。多数人的顺序是反的。</p>
+          <div class="tagline"><span>舍弃</span><span>聚光灯</span><span>流光边</span><span>弥散光斑</span><span>外阴影</span></div>
+        </div>
+      </article>
+
+      <article class="pr">
+        <span class="idx">二</span>
+        <div>
+          <h3>材质必须有物理依据</h3>
+          <p>玻璃不是一个半透明白色矩形。它是介质：有厚度、有折射、有色散、有镜面亮线、有内阴影，底下还有纸的纤维。你的界面里这些层次都对应着一句可验证的物理描述——这就是"质感"和"贴图"的分界。</p>
+          <div class="tagline"><span>折射</span><span>色散</span><span>镜面高光</span><span>内阴影</span><span>纤维底纹</span></div>
+        </div>
+      </article>
+
+      <article class="pr">
+        <span class="idx">三</span>
+        <div>
+          <h3>留白是功能，不是空白</h3>
+          <p>空状态给下一步行动，折叠是默认态，长内容渐进披露。你把"没东西可看"当作一种必须被设计的状态，而不是设计的缺失。多数产品在这一格直接放弃。</p>
+          <div class="tagline"><span>空状态</span><span>折叠</span><span>渐进披露</span></div>
+        </div>
+      </article>
+
+      <article class="pr">
+        <span class="idx">四</span>
+        <div>
+          <h3>强调色只允许出现一处</h3>
+          <p>接近朱砂的那一抹红只给"当前"和"重要"，其余全靠字重、字号、灰度去分。多一个红色，就少一个层级。这条规则的价值不在于好看，而在于它逼迫你承认：这一屏里真正重要的东西只有一件。</p>
+          <div class="tagline"><span>单点强调</span><span>灰度分层</span><span>字重代色</span></div>
+        </div>
+      </article>
+
+      <article class="pr">
+        <span class="idx">五</span>
+        <div>
+          <h3>语言必须统一，不允许一次性样式</h3>
+          <p>动效要走同一套时长与缓动令牌，间距要成体系，圆角与阴影要同源。你无法忍受"这个按钮特殊一点"——因为一旦允许例外，设计就不再有语法，只剩下逐个说服。</p>
+          <div class="tagline"><span>动效令牌</span><span>间距体系</span><span>同源阴影</span></div>
+        </div>
+      </article>
+
+      <article class="pr">
+        <span class="idx">六</span>
+        <div>
+          <h3>反对堆砌，一屏只讲一件事</h3>
+          <p>把功能全部塞进首屏是焦虑的表现，不是能力的表现。你的页面普遍克制：一次只要求用户做一件事，其余入口退到次级。这与你在文档里"一批只解决一类问题"的节奏完全一致。</p>
+          <div class="tagline"><span>单任务</span><span>次级入口</span><span>批次推进</span></div>
+        </div>
+      </article>
+
+    </div>
+    <blockquote class="deco">
+      审美的本质不是偏好，而是<b>排序</b>：当两件好东西不能同时在场时，你知道该留下哪一个。
+      <cite>—— 观察</cite>
+    </blockquote>
+  </div>
+</section>
+
+<!-- 03 -->
+<section id="s3">
+  <div class="gutter"><span class="num">03</span></div>
+  <div class="content rv">
+    <h2>材质的五个层次</h2>
+    <div class="sub">FIGURE · 一道光穿过一片玻璃的顺序</div>
+    <p class="body">
+      下面这张分层图，是从你的视觉方案里反推出来的。它的价值在于顺序：先有底材，再有模糊，
+      再有折射，再有高光，最后才是内阴影。顺序错了，玻璃就会变成塑料片。
+    </p>
+    <figure class="fig deco">
+      <svg viewBox="0 0 720 300" role="img" aria-label="材质分层示意图">
+        <defs>
+          <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fbf7ee"/><stop offset="1" stop-color="#eae2d2"/>
+          </linearGradient>
+          <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ffffff" stop-opacity=".9"/>
+            <stop offset="1" stop-color="#ffffff" stop-opacity=".15"/>
+          </linearGradient>
+        </defs>
+        <!-- 底纹 -->
+        <rect x="20" y="40" width="420" height="200" fill="url(#g1)" stroke="#ddd3c0"/>
+        <g opacity=".5">
+          <path d="M20 80 H440 M20 120 H440 M20 160 H440 M20 200 H440" stroke="#d9ceb9" stroke-width=".5"/>
+        </g>
+        <!-- 玻璃板 -->
+        <rect x="120" y="78" width="260" height="120" fill="url(#g2)" stroke="#cfc4ae"/>
+        <!-- 折射偏移线 -->
+        <path d="M120 100 H380 M120 176 H380" stroke="#9e3b32" stroke-width=".6" opacity=".35"/>
+        <!-- 镜面亮线 -->
+        <path d="M124 82 L376 82" stroke="#ffffff" stroke-width="2" opacity=".95"/>
+        <path d="M124 82 L124 194" stroke="#ffffff" stroke-width="1" opacity=".5"/>
+        <!-- 内阴影 -->
+        <path d="M126 194 H378" stroke="#8b7649" stroke-width="4" opacity=".12"/>
+        <path d="M378 84 V194" stroke="#8b7649" stroke-width="4" opacity=".09"/>
+
+        <!-- 标注 -->
+        <g font-family="PingFang SC, sans-serif" font-size="10.5" fill="#7d7568">
+          <text x="456" y="52">01 纤维底纹 · 底材</text>
+          <text x="456" y="96">02 背景模糊 · 介质厚度</text>
+          <text x="456" y="140">03 折射色散 · 偏移</text>
+          <text x="456" y="184">04 镜面亮线 · 光源方向</text>
+          <text x="456" y="228">05 内阴影 · 体积压暗</text>
+        </g>
+        <g stroke="#c9bda6" stroke-width=".7">
+          <path d="M430 48 H448"/><path d="M430 92 H448"/><path d="M430 136 H448"/>
+          <path d="M430 180 H448"/><path d="M430 224 H448"/>
+        </g>
+      </svg>
+      <figcaption>分层顺序由下至上：底材 → 模糊 → 折射 → 高光 → 内阴影。每一层都必须能回答"它为什么在这里"。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 04 -->
+<section id="s4">
+  <div class="gutter"><span class="num">04</span></div>
+  <div class="content rv">
+    <h2>思考六则</h2>
+    <div class="sub">METHOD · 与审美同源的那套东西</div>
+    <p class="body">
+      下面六条与上面的六则是同一个人的两种表达。你在界面里砍掉特效，和在文档里拒绝"已修复"，
+      动机其实一致：<b>不接受无法解释的东西</b>。
+    </p>
+    <div class="principles">
+      <article class="pr">
+        <span class="idx">一</span>
+        <div>
+          <h3>根因优先于结论</h3>
+          <p>同一个故障，结论是"修好了"，根因是"两个独立缺陷叠加：一次跨线程等待没有持有对象，一次对象在特定启动路径下根本不响应那个方法"。前者让你下次还栽，后者让你下次能认出来。你的记录永远是后一种。</p>
+        </div>
+      </article>
+      <article class="pr">
+        <span class="idx">二</span>
+        <div>
+          <h3>一切应当可回溯</h3>
+          <p>删除给数秒撤销，记录由物理删除改为归档保留，跳过的周期要留痕而不是静默吞掉，改数据前先存快照。你默认"错误一定会发生"，所以系统的每个动作都预先备好了回程。</p>
+        </div>
+      </article>
+      <article class="pr">
+        <span class="idx">三</span>
+        <div>
+          <h3>语义必须双向闭合</h3>
+          <p>"完成"的定义不能只在一条路径上成立。若子任务全完成即父任务完成，那么子任务被取消时父任务必须自动归位——还要在启动时清扫存量矛盾。你不允许系统长期处在自相矛盾的状态里，哪怕用户看不见。</p>
+        </div>
+      </article>
+      <article class="pr">
+        <span class="idx">四</span>
+        <div>
+          <h3>反对假功能</h3>
+          <p>数据表有字段、界面有标签、但没有任何入口——这在你的判断里不是"待完善"，而是"结构性空洞"，必须整批补齐。可被点开、可被找到，才算存在。</p>
+        </div>
+      </article>
+      <article class="pr">
+        <span class="idx">五</span>
+        <div>
+          <h3>性能必须能说出数字</h3>
+          <p>把"最多数百次逐日查询"换成一条聚合加缓存，把"勾选时整表重建"换成只在序列变化时更新。你衡量性能用的不是感觉，是查询次数与重建范围。</p>
+        </div>
+      </article>
+      <article class="pr">
+        <span class="idx">六</span>
+        <div>
+          <h3>先骨架，后皮肤</h3>
+          <p>批次顺序从不颠倒：先让数据可信，再让产品成形，再让生命周期完整，最后才轮到视觉。视觉是最后一层，因为它是唯一不修就会"看起来还行"的一层——也最危险。</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 05 -->
+<section id="s5">
+  <div class="gutter"><span class="num">05</span></div>
+  <div class="content rv">
+    <h2>一个决定的闭环</h2>
+    <div class="sub">FIGURE · 你处理错误的四拍</div>
+    <p class="body">
+      把一个反复出现的处理模式抽出来，是下面四拍。注意第三拍：留痕不是记日记，是让系统自己说话，
+      以便区分"我漏了"和"它跳过了"——这是一切责任划分的前提。
+    </p>
+    <div class="loop">
+      <div><b>壹 发现</b><p>先承认现象，不急着解释。现象被描述得越具体，后面越省力。</p></div>
+      <div><b>贰 归因</b><p>追到机制层：是哪一行、哪一次调用、哪一种时序。归因不到机制，就等于没归因。</p></div>
+      <div><b>叁 留痕</b><p>把这次判断写进记录，让系统能区分"人漏了"与"机制跳过了"。</p></div>
+      <div><b>肆 兜底</b><p>修复层加守卫与捕获，失败只记一条日志，绝不拖垮主进程。</p></div>
+    </div>
+    <blockquote class="deco">
+      这四拍合起来是一种世界观：<b>世界会出错，所以要留证据；但证据不能反过来杀死系统。</b>
+      <cite>—— 观察</cite>
+    </blockquote>
+  </div>
+</section>
+
+<!-- 06 -->
+<section id="s6">
+  <div class="gutter"><span class="num">06</span></div>
+  <div class="content rv">
+    <h2>叙事的冲动</h2>
+    <div class="sub">WRITING · 为什么写代码的人也在写别的</div>
+    <p class="body">
+      你的知识库里除了技术笔记，还有小说草稿、回忆录，以及以日为单位的持续记录。
+      这看起来与工程无关，其实是同一件事的两端：<b>你无法忍受一件事没被说清楚。</b>
+    </p>
+    <p class="body">
+      代码是说给机器听的说明文，PRD 是说给未来的自己看的备忘录，小说是说给自己听的另一种可能。
+      三种文体的共同要求都是"结构"与"留白"——这也解释了为什么你的界面克制，文字却不肯省。
+    </p>
+    <p class="body">
+      一个细节：你给知识库首页写的导航语是"通过双链构建知识网络"。野心不在收藏，而在<b>让信息之间产生边</b>。
+      有边才有结构，有结构才谈得上思考，否则只是堆积。
+    </p>
+  </div>
+</section>
+
+<!-- 07 -->
+<section id="s7">
+  <div class="gutter"><span class="num">07</span></div>
+  <div class="content rv">
+    <h2>我眼中的你</h2>
+    <div class="sub">JUDGEMENT · 一句话，附理由</div>
+    <blockquote style="margin-top:4px">
+      你是一个把<b>秩序当审美</b>的人：装饰要能解释，功能要能被找到，错误要能留证据，
+      决定要能撤回。这套标准让你做出来的东西比同龄人干净——代价是你很难真正放松，
+      因为在你眼里，混乱不是一种状态，而是一种待修的缺陷。
+      <cite>—— 基于审美六则与方法六则的交叉观察</cite>
+    </blockquote>
+    <p class="body" style="margin-top:22px">
+      还有两点值得你自己知道。其一，你的严谨几乎全部投向<b>可被检验之处</b>——代码、数据、结构、逻辑；
+      而在情绪与关系上你几乎不留记录。这不一定是缺陷，但它意味着你的自我认识存在一块盲区。
+      其二，你对"减法"的偏爱可能会外溢：对一个已经够用的方案持续削减，收益会递减，
+      而你在别处已经证明过——你并不擅长在"够好"处停手。
+    </p>
+  </div>
+</section>
+
+<!-- 08 -->
+<section id="s8">
+  <div class="gutter"><span class="num">08</span></div>
+  <div class="content rv">
+    <h2>留白</h2>
+    <div class="sub">UNKNOWN · 审美上我还没看准的部分</div>
+    <div class="blank deco">
+      <p>
+        技法可以被观察，<span class="q">趣味</span>很难。下面这几格我至今没有证据，只能存疑：
+      </p>
+      <p>
+        <span class="q">一</span>　你偏爱的字体是什么？你用宋体作标题、用无衬线作正文，这是习惯，还是判断？
+        <br>
+        <span class="q">二</span>　在音乐、电影、建筑里，有没有哪一件东西让你觉得"这才叫对"？那往往比界面更能说明一个人的审美来源。
+        <br>
+        <span class="q">三</span>　你砍掉的那些特效里，有没有哪一个其实舍不得？舍不得却仍砍掉，才是真正的减法。
+        <br>
+        <span class="q">四</span>　如果没人会看见，你还会不会把细节做到这个程度？
+      </p>
+      <p style="font-size:13px;color:var(--ink-3);margin-top:14px">
+        留白不是缺陷，是下一版的位置。你答一格，我补一格。
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>观察档案 · 一 · 已脱敏版本</span>
+  <span>本页不含姓名、机构、职务、项目标识与可反查数据</span>
+</footer>
+
+</main>
+
+<script>
+const bar = document.getElementById('bar');
+addEventListener('scroll', () => {
+  const h = document.documentElement;
+  bar.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+}, {passive:true});
+
+const io = new IntersectionObserver(es => {
+  es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, {threshold:.1});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+// 减法开关
+const zen = document.getElementById('zen');
+zen.addEventListener('click', () => {
+  const on = document.body.dataset.zen === '1' ? '0' : '1';
+  document.body.dataset.zen = on;
+  document.documentElement.style.setProperty('--deco', on === '1' ? '0' : '1');
+  zen.dataset.on = on;
+  zen.lastChild.textContent = on === '1' ? '还原' : '减法';
+});
+</script>
+</body>
+</html>
